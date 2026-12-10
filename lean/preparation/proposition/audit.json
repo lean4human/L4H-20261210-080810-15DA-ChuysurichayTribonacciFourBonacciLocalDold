@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper begins at index 1. Lean also defines T₀ = 0, which gives the specified value at 3 through the first recursive clause.",
+      "clause": "tribonacci-recurrence",
+      "conclusion": "For each n ≥ 1, the Lean clause for n + 3 sums exactly T at n + 2, n + 1 and n, in the order displayed in the manuscript.",
+      "definitions": "The archive specifies T₁ = T₂ = 1 and T₃ = 2 from the printed prefix. Lean computes T₃ at recurrence parameter zero as 1 + 1 + 0, and T₄ is 4.",
+      "dependencies": "The frozen recurrence uses natural addition. The citation wrapper compares this recurrence with the upstream Tribonacci seeds and tribonacci_add_three.",
+      "hypotheses": "Positive-index values are fixed by the seeds and the preceding-three recurrence. No prime or congruence hypothesis enters this definition.",
+      "nonvacuity": "The seeds are positive and the recurrence adds positive terms thereafter. All indices used by the divisor sum therefore have positive values.",
+      "quantifiers": "The printed Tribonacci sequence runs over positive indices, and the three-term recurrence holds at every n ≥ 1.",
+      "scope_and_credit": "The paper prints the name and prefix in §4, p. 11. The archived interpretation specifies this classical initial condition and its order-three recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first step is at B₅. The frozen value B₀ = 0 is outside the paper sequence and is never an input to this recurrence or the local Dold sum.",
+      "clause": "four-bonacci-recurrence",
+      "conclusion": "The step reads B at k + 4, k + 3, k + 2 and k + 1, the same four indices as n + 3, n + 2, n + 1 and n.",
+      "definitions": "The manuscript starts B with 1, 1, 1, 2. The four-term sum yields B₅ = 5, so the first five terms match the paper.",
+      "dependencies": "The frozen recurrence uses natural addition. The fourBonacci definition at the pinned upstream file lines 48–56 has the same seeds and step.",
+      "hypotheses": "The chosen positive-index seeds specify the four-Bonacci sequence in the printed observation and determine all later terms.",
+      "nonvacuity": "All four seeds are positive. Each later term sums four positive terms, so the values tested at positive divisors are positive.",
+      "quantifiers": "The four-term recurrence quantifies every manuscript n ≥ 1. The Lean pattern k + 5 uses k = n − 1, with k ranging over all natural numbers.",
+      "scope_and_credit": "The four-Bonacci prefix in §4, p. 11 selects this initialization. The auxiliary signed companion model in the upstream proof lies outside the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When p does not divide a_d the exponent is zero and the term is one. The positive-index terms also exclude any valuation of zero.",
+      "clause": "prime-part",
+      "conclusion": "The frozen term raises p to padicValNat p (a d) in the naturals and injects that power into the integer sum.",
+      "definitions": "The paper writes the p-part as the inverse p-adic absolute value. For positive m this equals p raised to its p-adic valuation, as in the frozen code.",
+      "dependencies": "Mathlib supplies padicValNat. The pinned upstream proof uses the same natural power through its pPart helper.",
+      "hypotheses": "Primality comes from the membership predicate. Positivity comes from a positive divisor d and the positive-index recurrences of the two fixed sequences.",
+      "nonvacuity": "Positive m has only finitely many p-power divisors for a prime p, and p⁰ always divides m. In particular, a₁ = 1 gives p-part one.",
+      "quantifiers": "For every prime p and every positive sequence value m = a_d, the valuation is the largest nonnegative exponent e with pᵉ dividing m.",
+      "scope_and_credit": "This is the p-part in §1, p. 1, specialized to the positive entries of the two sequences used in the observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer test includes n = 1, where divisibility is automatic. For positive n all divisors are positive and n / d is the exact quotient.",
+      "clause": "good-prime-criterion",
+      "conclusion": "For each n > 0, it requires n to divide the integer Möbius sum with term μ(n/d) times p to the valuation of a_d.",
+      "definitions": "Definition 1.2 uses the Dold congruence on the p-parts. The code uses n.divisors and μ(n / d), and both the sum and divisibility are in the integers.",
+      "dependencies": "Mathlib supplies Nat.Prime, natural divisors, the Möbius function and integer divisibility. The upstream dold and goodPrimes use these same objects.",
+      "hypotheses": "Membership requires primality and all positive-index tests. It imposes the congruences described on pp. 1–2 and carries exactly the Dold requirement.",
+      "nonvacuity": "The test applies to every prime including 2, and to an unbounded family of positive indices. There are genuine divisibility tests at n > 1.",
+      "quantifiers": "For a fixed sequence the predicate first restricts p to primes, then requires the Dold divisibility for every natural n with 0 < n.",
+      "scope_and_credit": "The paper defines G_D in Definition 1.2. Its G_R adds a nonnegativity requirement and remains a separate notion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes p = 2 as well as all odd primes. Every tested index is positive and the auxiliary zero term is outside those tests.",
+      "clause": "tribonacci-empty",
+      "conclusion": "The first conjunct asserts that the Tribonacci good-prime set is empty, which is the positive assertion behind the paper’s computational observation.",
+      "definitions": "The named sequence uses seeds 1, 1, 2 and the frozen order-three recurrence. Its set uses the prime-part Dold test reviewed above.",
+      "dependencies": "The citation wrapper identifies the frozen T with the upstream tribonacci and takes the first conjunct of result with the left equality witness.",
+      "hypotheses": "The claim is unconditional for this fixed T, with prime membership governed by the paper definition and with no restriction on the size of p.",
+      "nonvacuity": "Prime p = 2 is among the candidates to rule out. Each fixed sequence is defined at every positive index by its seeds and recurrence.",
+      "quantifiers": "The first equality excludes every prime p from G_D(T), with membership quantified over all positive n for the fixed Tribonacci sequence.",
+      "scope_and_credit": "Chuysurichay, Jaidee, Panraksa and Ward report the observation in §4, p. 11. The pinned TrureTuring theorem supplies the complete proof for T.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim covers p = 2 and all other primes. The four positive seeds give the values used at the starting indices, and the test skips index zero.",
+      "clause": "four-bonacci-empty",
+      "conclusion": "The second conjunct asserts that the four-Bonacci good-prime set is empty. Together the two conjuncts express the chained equality in the manuscript.",
+      "definitions": "The named sequence uses seeds 1, 1, 1, 2 and the frozen order-four recurrence. Its set uses the same prime-part Dold test.",
+      "dependencies": "The citation wrapper identifies the frozen B with the upstream fourBonacci and takes the first conjunct of result with the right equality witness.",
+      "hypotheses": "The claim is unconditional for this fixed B. Selection of the printed sequence is the equality witness needed by the upstream statement.",
+      "nonvacuity": "Every prime is a candidate to rule out for B. The equality is a substantive claim about the sequence determined by the four nonzero seeds.",
+      "quantifiers": "The second equality excludes every prime p from G_D(B), with membership quantified over all positive n for the fixed four-Bonacci sequence.",
+      "scope_and_credit": "The second sequence appears in the same §4 sentence as Tribonacci. The pinned TrureTuring theorem covers its full range of primes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97048ceaa5f8298df2143e583081ec51c410144c040f5969860a7c8233accb52",
+  "repository": "lean4human/L4H-20261210-080810-15DA-ChuysurichayTribonacciFourBonacciLocalDold",
+  "reviewer_operation": "site-review-KWLkmrkQ_xBoDQB2RVz7ct6w9_UFxELqMqb4mWwGQHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript captures both equalities from the same §4 computational observation. Its positive-index seeds and recurrences select the two printed sequences. Definition 1.2 and its §1 context supply the prime quantifier, the prime part, the positive divisor sum and the integer divisibility for every positive index. The six anchored clauses account for these definitions and for the two individual emptiness assertions. The same paragraph separately asks for a general classification of linear recurrences, which has its own source coordinate.",
+  "source_digest": "5b8e1be23a9055b5a92b6ca7dfbfddee601fbb8ac87c311dd3c647ed2b74d066",
+  "target_id": "proposition"
+}
