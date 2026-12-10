@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Both sequences start at index $1$. Set $T_1=T_2=1$ and $T_3=2$, and set $B_1=B_2=B_3=1$ and $B_4=2$. For every $n\\ge 1$, their next terms are\n\n$$\nT_{n+3}=T_{n+2}+T_{n+1}+T_n,\\qquad\nB_{n+4}=B_{n+3}+B_{n+2}+B_{n+1}+B_n.\n$$",
+      "id": "tribonacci-recurrence",
+      "lean_fragment": "def wishpoolTribonacci : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | 2 => 1\n  | n + 3 => wishpoolTribonacci (n + 2) + wishpoolTribonacci (n + 1) + wishpoolTribonacci n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both sequences start at index $1$. Set $T_1=T_2=1$ and $T_3=2$, and set $B_1=B_2=B_3=1$ and $B_4=2$. For every $n\\ge 1$, their next terms are\n\n$$\nT_{n+3}=T_{n+2}+T_{n+1}+T_n,\\qquad\nB_{n+4}=B_{n+3}+B_{n+2}+B_{n+1}+B_n.\n$$",
+      "id": "four-bonacci-recurrence",
+      "lean_fragment": "def wishpoolFourBonacci : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | 2 => 1\n  | 3 => 1\n  | 4 => 2\n  | n + 5 =>\n      wishpoolFourBonacci (n + 4) + wishpoolFourBonacci (n + 3) +\n        wishpoolFourBonacci (n + 2) + wishpoolFourBonacci (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $p$ and a positive integer $m$, let $v_p(m)$ be the largest $e\\ge 0$ with $p^e\\mid m$.",
+      "id": "prime-part",
+      "lean_fragment": "((p ^ padicValNat p (a d) : ℕ) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a=T$ or $B$, let $G_D(a)$ consist of the primes $p$ for which every integer $n\\ge 1$ satisfies\n\n$$\nn\\mid\\sum_{d\\mid n}\\mu(n/d)\\,p^{v_p(a_d)}.\n$$\n\nThe sum uses the positive divisors $d$ of $n$, $\\mu$ is the Möbius function, and divisibility is in $\\mathbb{Z}$.",
+      "id": "good-prime-criterion",
+      "lean_fragment": "def wishpoolDoldGoodPrimes (a : ℕ → ℕ) : Set ℕ :=\n  {p | p.Prime ∧ ∀ n : ℕ, 0 < n →\n    (n : ℤ) ∣ ∑ d ∈ n.divisors, (μ (n / d)) * ((p ^ padicValNat p (a d) : ℕ) : ℤ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the set of local Dold good primes empty for each of the Tribonacci sequence $T=(1,1,2,4,\\ldots)$ and the four-Bonacci sequence $B=(1,1,1,2,5,\\ldots)$? Equivalently, is $G_D(T)=G_D(B)=\\varnothing$?",
+      "id": "tribonacci-empty",
+      "lean_fragment": "wishpoolDoldGoodPrimes wishpoolTribonacci = ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the set of local Dold good primes empty for each of the Tribonacci sequence $T=(1,1,2,4,\\ldots)$ and the four-Bonacci sequence $B=(1,1,1,2,5,\\ldots)$? Equivalently, is $G_D(T)=G_D(B)=\\varnothing$?",
+      "id": "four-bonacci-empty",
+      "lean_fragment": "wishpoolDoldGoodPrimes wishpoolFourBonacci = ∅",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8244e54c193dc09d1f212ee4d517bdd23b64ba4f",
+  "reading": {
+    "en": {
+      "contribution": "The target states the simultaneous emptiness of the two local Dold good-prime sets, using the positive-index recurrences and the integer Möbius-sum divisibility of the p-parts.",
+      "credit": "Sompong Chuysurichay, Sawian Jaidee, Chatchawan Panraksa and Thomas Ward report the computational observation in arXiv:2609.24544v1, §4, p. 11. The fixed TrureTuring theorem result supplies the complete formal proof.",
+      "motivation": "The paper characterizes local good-prime sets for the second-order Fibonacci and Lucas sequences. Its Tribonacci and four-Bonacci observations ask how the local Dold test behaves for these higher-order recurrences.",
+      "statement": "Is the set of local Dold good primes empty for each of the Tribonacci sequence $T=(1,1,2,4,\\ldots)$ and the four-Bonacci sequence $B=(1,1,1,2,5,\\ldots)$? Equivalently, is $G_D(T)=G_D(B)=\\varnothing$?",
+      "title": "Local Dold good primes for the Tribonacci and four-Bonacci sequences"
+    },
+    "zh": {
+      "contribution": "冻结目标用正下标递推和素数幂部分的整数莫比乌斯和整除条件，表述两个指定数列的局部 Dold 好素数集合同时为空。",
+      "credit": "Sompong Chuysurichay、Sawian Jaidee、Chatchawan Panraksa 和 Thomas Ward 在 arXiv:2609.24544v1 第 4 节第 11 页报告该计算观察。固定版本的 TrureTuring 声明 result 给出完整形式化证明。",
+      "motivation": "原论文刻画了二阶 Fibonacci 和 Lucas 数列的局部好素数集合，并以三阶与四阶斐波那契数列上的计算观察提出更高阶递推的局部 Dold 问题。",
+      "statement": "三阶斐波那契数列 $T=(1,1,2,4,\\ldots)$ 和四阶斐波那契数列 $B=(1,1,1,2,5,\\ldots)$ 的局部 Dold 好素数集合是否都为空？等价地，是否有 $G_D(T)=G_D(B)=\\varnothing$？",
+      "title": "三阶与四阶斐波那契数列的局部 Dold 好素数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-080810-15DA-ChuysurichayTribonacciFourBonacciLocalDold",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at the displayed positive seeds. The presentation includes the trivial n = 1 divisibility and includes the prime 2 among all primes tested.",
+    "correspondence": {
+      "conclusion": "The frozen proposition is the conjunction of the two empty-set equalities, so a proof answers the computational observation affirmatively for each sequence.",
+      "correspondence": "Natural indices restricted by 0 < n give the positive paper indices. The power p ^ padicValNat p (a d) gives the prime part, and the cast gives the correct integer divisibility domain.",
+      "definitions": "Section 1 and Definition 1.2 give the prime part, the integer Möbius sum, and the positive-index Dold congruence. The archived sequence conventions determine the two frozen recurrences.",
+      "hypotheses": "For membership the Lean set requires p to be prime and tests every n > 0. The recurrences determine positive sequence values at all divisors used by the sum.",
+      "reviewer": "site-review-KWLkmrkQ_xBoDQB2RVz7ct6w9_UFxELqMqb4mWwGQHA",
+      "scope": "The target covers the exact Dold good-prime sets of the two printed sequences. The surrounding questions on general Lucas families and linear recurrence sequences have wider scopes.",
+      "source_statement": "Section 4, p. 11 reports that the two printed sequences seem computationally to have empty local Dold good-prime sets. The manuscript asks whether both equalities hold."
+    },
+    "dependencies": "The frozen target depends on Mathlib for the Möbius function, prime valuation, natural divisors and integer arithmetic. The drafted solution separately references the pinned TrureTuring result.",
+    "domains": "Sequence indices and prime candidates are natural numbers. Positive n and their positive divisors index the sum, and the Möbius sum and divisibility are in the integers.",
+    "nonvacuity": "The specified seeds and recurrences give two actual positive sequences. There are primes such as 2 to rule out, and the universal membership test includes every positive n.",
+    "preparer": "site-publication-8244e54c193dc09d1f212ee4d517bdd23b64ba4f",
+    "reviewer": "site-review-KWLkmrkQ_xBoDQB2RVz7ct6w9_UFxELqMqb4mWwGQHA",
+    "source_sha256": "5b8e1be23a9055b5a92b6ca7dfbfddee601fbb8ac87c311dd3c647ed2b74d066",
+    "target_digest": "ff6b2782855f8503348598c782637485664d068db2ccfa160f097ac9e84162c6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sompong Chuysurichay",
+      "Sawian Jaidee",
+      "Chatchawan Panraksa",
+      "Thomas Ward"
+    ],
+    "locator": "§4, “Remarks and open problems”, p. 11 (PDF p. 11), second paragraph, the computational observation beginning “starting with the intriguing observation”.",
+    "path": "README.md",
+    "prior_credit": "Chuysurichay, Jaidee, Panraksa, and Ward report the two empty sets as a computational observation in §4. The cited TrureTuring theorem proves emptiness for both sequences and gives arbitrarily large prime indices witnessing a failure for each prime.",
+    "revision": "8244e54c193dc09d1f212ee4d517bdd23b64ba4f",
+    "sha256": "5b8e1be23a9055b5a92b6ca7dfbfddee601fbb8ac87c311dd3c647ed2b74d066"
+  },
+  "source_digest": "5b8e1be23a9055b5a92b6ca7dfbfddee601fbb8ac87c311dd3c647ed2b74d066",
+  "sources": {
+    "README.md": {
+      "sha256": "5b8e1be23a9055b5a92b6ca7dfbfddee601fbb8ac87c311dd3c647ed2b74d066"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ArithmeticFunction.Moebius\n\n-- The sequences in the paper start at index 1.\ndef wishpoolTribonacci : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | 2 => 1\n  | n + 3 => wishpoolTribonacci (n + 2) + wishpoolTribonacci (n + 1) + wishpoolTribonacci n\n\ndef wishpoolFourBonacci : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | 2 => 1\n  | 3 => 1\n  | 4 => 2\n  | n + 5 =>\n      wishpoolFourBonacci (n + 4) + wishpoolFourBonacci (n + 3) +\n        wishpoolFourBonacci (n + 2) + wishpoolFourBonacci (n + 1)\n\ndef wishpoolDoldGoodPrimes (a : ℕ → ℕ) : Set ℕ :=\n  {p | p.Prime ∧ ∀ n : ℕ, 0 < n →\n    (n : ℤ) ∣ ∑ d ∈ n.divisors, (μ (n / d)) * ((p ^ padicValNat p (a d) : ℕ) : ℤ)}\n\ndef wishpool_target_prop : Prop :=\n  wishpoolDoldGoodPrimes wishpoolTribonacci = ∅ ∧\n    wishpoolDoldGoodPrimes wishpoolFourBonacci = ∅\n",
+    "state": "preparing",
+    "target_digest": "ff6b2782855f8503348598c782637485664d068db2ccfa160f097ac9e84162c6"
+  },
+  "target_id": "proposition"
+}

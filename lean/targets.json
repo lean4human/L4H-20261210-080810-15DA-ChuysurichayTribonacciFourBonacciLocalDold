@@ -24,6 +24,30 @@
           "value": "论文刻画了二阶的 Fibonacci 数列和 Lucas 数列。这两个更高阶的数列给出了进一步检验局部 Dold 同余的例子。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence starts at the displayed positive seeds. The presentation includes the trivial n = 1 divisibility and includes the prime 2 among all primes tested.",
+        "correspondence": {
+          "conclusion": "The frozen proposition is the conjunction of the two empty-set equalities, so a proof answers the computational observation affirmatively for each sequence.",
+          "correspondence": "Natural indices restricted by 0 < n give the positive paper indices. The power p ^ padicValNat p (a d) gives the prime part, and the cast gives the correct integer divisibility domain.",
+          "definitions": "Section 1 and Definition 1.2 give the prime part, the integer Möbius sum, and the positive-index Dold congruence. The archived sequence conventions determine the two frozen recurrences.",
+          "hypotheses": "For membership the Lean set requires p to be prime and tests every n > 0. The recurrences determine positive sequence values at all divisors used by the sum.",
+          "reviewer": "site-review-KWLkmrkQ_xBoDQB2RVz7ct6w9_UFxELqMqb4mWwGQHA",
+          "scope": "The target covers the exact Dold good-prime sets of the two printed sequences. The surrounding questions on general Lucas families and linear recurrence sequences have wider scopes.",
+          "source_statement": "Section 4, p. 11 reports that the two printed sequences seem computationally to have empty local Dold good-prime sets. The manuscript asks whether both equalities hold."
+        },
+        "dependencies": "The frozen target depends on Mathlib for the Möbius function, prime valuation, natural divisors and integer arithmetic. The drafted solution separately references the pinned TrureTuring result.",
+        "domains": "Sequence indices and prime candidates are natural numbers. Positive n and their positive divisors index the sum, and the Möbius sum and divisibility are in the integers.",
+        "evidence": {
+          "audit_sha256": "8d70a6cfee9bc818b9ac261c7a54fcaf6fee692f93072003b43fff56009e6d1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97048ceaa5f8298df2143e583081ec51c410144c040f5969860a7c8233accb52"
+        },
+        "nonvacuity": "The specified seeds and recurrences give two actual positive sequences. There are primes such as 2 to rule out, and the universal membership test includes every positive n.",
+        "preparer": "site-publication-8244e54c193dc09d1f212ee4d517bdd23b64ba4f",
+        "reviewer": "site-review-KWLkmrkQ_xBoDQB2RVz7ct6w9_UFxELqMqb4mWwGQHA",
+        "source_sha256": "5b8e1be23a9055b5a92b6ca7dfbfddee601fbb8ac87c311dd3c647ed2b74d066",
+        "target_digest": "ff6b2782855f8503348598c782637485664d068db2ccfa160f097ac9e84162c6"
+      },
       "source": {
         "authors": [
           "Sompong Chuysurichay",
@@ -37,7 +61,7 @@
         "revision": "8244e54c193dc09d1f212ee4d517bdd23b64ba4f",
         "sha256": "5b8e1be23a9055b5a92b6ca7dfbfddee601fbb8ac87c311dd3c647ed2b74d066"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff6b2782855f8503348598c782637485664d068db2ccfa160f097ac9e84162c6"
     }
   }
