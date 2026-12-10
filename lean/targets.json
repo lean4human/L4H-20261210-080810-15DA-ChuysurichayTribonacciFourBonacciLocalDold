@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-080810-15DA-ChuysurichayTribonacciFourBonacciLocalDold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the set of local Dold good primes empty for each of the Tribonacci sequence $T=(1,1,2,4,\\ldots)$ and the four-Bonacci sequence $B=(1,1,1,2,5,\\ldots)$? Equivalently, is $G_D(T)=G_D(B)=\\varnothing$?",
+          "title": "Local Dold good primes for the Tribonacci and four-Bonacci sequences",
+          "value": "The two recurrences test the local Dold congruence beyond the second-order Fibonacci and Lucas cases characterized in the paper."
+        },
+        "zh": {
+          "statement": "三阶斐波那契数列 $T=(1,1,2,4,\\ldots)$ 和四阶斐波那契数列 $B=(1,1,1,2,5,\\ldots)$ 的局部 Dold 好素数集合是否都为空？等价地，是否有 $G_D(T)=G_D(B)=\\varnothing$？",
+          "title": "三阶与四阶斐波那契数列的局部 Dold 好素数",
+          "value": "论文刻画了二阶的 Fibonacci 数列和 Lucas 数列。这两个更高阶的数列给出了进一步检验局部 Dold 同余的例子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sompong Chuysurichay",
+          "Sawian Jaidee",
+          "Chatchawan Panraksa",
+          "Thomas Ward"
+        ],
+        "locator": "§4, “Remarks and open problems”, p. 11 (PDF p. 11), second paragraph, the computational observation beginning “starting with the intriguing observation”.",
+        "path": "README.md",
+        "prior_credit": "Chuysurichay, Jaidee, Panraksa, and Ward report the two empty sets as a computational observation in §4. The cited TrureTuring theorem proves emptiness for both sequences and gives arbitrarily large prime indices witnessing a failure for each prime.",
+        "revision": "8244e54c193dc09d1f212ee4d517bdd23b64ba4f",
+        "sha256": "5b8e1be23a9055b5a92b6ca7dfbfddee601fbb8ac87c311dd3c647ed2b74d066"
+      },
+      "state": "preparing",
+      "target_digest": "ff6b2782855f8503348598c782637485664d068db2ccfa160f097ac9e84162c6"
+    }
+  }
 }
